@@ -1,4 +1,6 @@
-<aside class="sidebar">
+<aside class="sidebar"
+    [class.sidebar-open]="isOpen"
+    [class.sidebar-closed]="!isOpen">
     <div class="sidebar-brand">
         <div class="brand-logo">
             <i class="bi bi-layers"></i>
@@ -8,32 +10,22 @@
             <small>Workflow Management</small>
         </div>
     </div>
+    <button class="sidebar-close" (click)="closeSidebar.emit()">
+        <i class="bi bi-x-lg"></i>
+    </button>
     <nav class="sidebar-nav">
         <ul class="nav flex-column">
-            <li>
-                <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
-                    <i class="bi bi-grid"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a class="nav-link" routerLink="/my-requests" routerLinkActive="active">
-                     <i class="bi bi-file-earmark-text"></i>
-                    <span>My Requests</span>
-                </a>
-            </li>
-            <li>
-                <a class="nav-link" routerLink="/approvals" routerLinkActive="active">
-                    <i class="bi bi-check2-square"></i>
-                    <span>Approvals</span>   
-                </a>
-            </li>
-                        <li>
-                <a class="nav-link" routerLink="/users" routerLinkActive="active">
-                    <i class="bi bi-people"></i>
-                    <span>Users & Roles</span>   
-                </a>
-            </li>
+            @for (item of menuItems; track item.route) {
+                <li>
+                    <a class="nav-link"
+                        [routerLink]="item.route"
+                        routerLinkActive="active"
+                        (click)="closeSidebar.emit()">
+                        <i [class]="item.icon"></i>
+                        <span>{{ item.label }}</span>
+                    </a>
+                </li>
+            }
         </ul>
     </nav>
 </aside>

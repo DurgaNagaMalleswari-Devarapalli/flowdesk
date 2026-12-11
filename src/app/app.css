@@ -1,4 +1,3 @@
-
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -12,4 +11,11 @@
 
 .page-content {
   padding: 28px;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
 }

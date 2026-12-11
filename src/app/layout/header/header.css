@@ -28,3 +28,18 @@
 .header-profile i {
   font-size: 24px;
 }
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  color: #172033;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}

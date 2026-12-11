@@ -11,4 +11,11 @@ import { SidebarComponent } from './layout/sidebar/sidebar';
 })
 export class App {
   protected readonly title = signal('flowdesk');
+
+  isSidebarOpen = signal(false);
+
+  toggleSidebar() {
+    this.isSidebarOpen.update(open => !open);
+  }
+
 }
