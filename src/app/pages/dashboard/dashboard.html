@@ -1,0 +1,83 @@
+<div class="dashboard">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+        <div>
+            <h2>Dashboard</h2>
+            <p>Here's what's happening with your workspace today.</p>
+        </div>
+        <button class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
+            New Request
+        </button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3">
+
+        @for (card of summaryCards; track card.title) {
+
+            <div class="col-md-6 col-xl-3">
+                <div class="summary-card">
+                    <p>{{ card.title }}</p>
+                    <h3>{{ card.count }}</h3>
+                    <i class="bi" [class]="card.icon"></i>
+                </div>
+            </div>            
+
+        }
+
+    </div>
+
+    <!-- Recent Requests Table -->
+    <div class="recent-requests">
+
+        <div class="section-heading">
+
+            <div>
+                <h4>Recent Requests</h4>
+                <p>Track the latest requests across your workspace.</p>
+            </div>
+
+            <a routerLink="/my-requests">View all</a>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Employee</th>
+                        <th>Request Type</th>
+                        <th>Submitted Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (request of recentRequests; track request.id) {
+                        <tr>
+                            <td>{{ request.id }}</td>
+                            <td>{{ request.employee }}</td>
+                            <td>{{ request.type }}</td>
+                            <td>{{ request.date }}</td>
+                            <td>
+                                <span class="status-badge"
+                                 [class.pending]="request.status === 'Pending'"
+                                 [class.approved]="request.status === 'Approved'"
+                                 [class.rejected]="request.status === 'Rejected'">
+                                 {{ request.status }}
+                                </span>
+                            </td>
+                        </tr>                        
+                    }
+                    
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

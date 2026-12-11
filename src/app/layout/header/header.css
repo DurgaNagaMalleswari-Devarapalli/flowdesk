@@ -1,0 +1,30 @@
+.app-header {
+  min-height: 80px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header h3 {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.app-header small {
+  color: #7b8494;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #344054;
+}
+
+.header-profile i {
+  font-size: 24px;
+}
