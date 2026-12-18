@@ -1,1 +1,78 @@
-<p>approvals works!</p>
+<div class="approvals-page">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+        <div>
+            <h2>Approvals</h2>
+            <p>Review and manage employee requests.</p>
+        </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3">
+
+        @for (card of summaryCards; track card.label) {
+
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="summary-card">
+                    <p>{{ card.label }}</p>
+                    <h3>{{ card.count }}</h3>
+                    <i class="bi" [class]="card.icon"></i>
+                </div>
+            </div>            
+
+        }
+
+    </div>
+
+   
+    <div class="all-requests">
+
+        <div class="section-heading">
+
+            <div>
+                <h4>All Requests</h4>
+                <p>Review employee requests and their current status.</p>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Employee</th>
+                        <th>Request</th>
+                        <th>Submitted Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (approveRequestItem of approvalRequests; track approveRequestItem.id) {
+                        <tr>
+                            <td>{{ approveRequestItem.id }}</td>
+                            <td>
+                                <div>{{ approveRequestItem.employeeName }}</div>
+                                <small>{{ approveRequestItem.department }}</small>
+                            </td>
+                            <td>
+                                <div>{{ approveRequestItem.title }}</div>
+                                <small>{{ approveRequestItem.type }}</small>
+                            </td>
+                            <td>{{ approveRequestItem.submittedDate }}</td>
+                            <td>
+                                <app-status-badge [status]="approveRequestItem.status"></app-status-badge>
+                            </td>
+                        </tr>                        
+                    }
+                    
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

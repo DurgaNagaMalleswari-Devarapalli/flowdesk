@@ -20,28 +20,32 @@ export class MyRequestsComponent {
       title: 'Work from home request',
       type: 'Remote Work',
       submittedDate: '2026-12-08',
-      status: 'Submitted'
+      status: 'Submitted',
+      description: 'Requesting permission to work from home for two days.'
     },
     {
       id: 2,
       title: 'Annual leave request',
       type: 'Leave',
       submittedDate: '2026-12-05',
-      status: 'Approved'
+      status: 'Approved',
+      description: 'Requesting annual leave for personal reasons.'
     },
     {
       id: 3,
       title: 'Laptop replacement',
       type: 'IT Support',
       submittedDate: '2026-12-03',
-      status: 'Under Review'
+      status: 'Under Review',
+      description: 'Requesting a replacement laptop due to hardware issues.'
     },
     {
       id: 4,
       title: 'Expense reimbursement',
       type: 'Finance',
       submittedDate: '2026-12-01',
-      status: 'Rejected'
+      status: 'Rejected',
+      description: 'Requesting reimbursement for travel expenses incurred during a business trip.'
     }
   ];
 
