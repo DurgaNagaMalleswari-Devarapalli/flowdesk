@@ -64,12 +64,7 @@
                             <td>{{ request.type }}</td>
                             <td>{{ request.date }}</td>
                             <td>
-                                <span class="status-badge"
-                                 [class.pending]="request.status === 'Pending'"
-                                 [class.approved]="request.status === 'Approved'"
-                                 [class.rejected]="request.status === 'Rejected'">
-                                 {{ request.status }}
-                                </span>
+                                <app-status-badge [status]="request.status"></app-status-badge>
                             </td>
                         </tr>                        
                     }

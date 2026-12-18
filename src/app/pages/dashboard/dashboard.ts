@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { StatusBadgeComponent } from '../../components/status-badge/status-badge';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, StatusBadgeComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
@@ -11,33 +12,45 @@ export class DashboardComponent {
   summaryCards = [
     {
       title: 'Total Requests',
-      count: 128,
+      count: 24,
       icon: 'bi-file-earmark-text'
     },
     {
-      title: 'Pending Requests',
-      count: 24,
+      title: 'Submitted',
+      count: 6,
+      icon: 'bi-send'
+    },
+    {
+      title: 'Under Review',
+      count: 8,
       icon: 'bi-clock-history'
     },
     {
       title: 'Approved',
-      count: 86,
+      count: 7,
       icon: 'bi-check-circle'
     },
     {
       title: 'Rejected',
-      count: 18,
+      count: 3,
       icon: 'bi-x-circle'
     }
   ];
 
   recentRequests = [
     {
+      id: 'REQ-1021',
+      employee: 'Sarah Johnes',
+      type: 'Equipment Request',
+      date: '19 Dec 2026',
+      status: 'Submitted'
+    },
+    {
       id: 'REQ-1024',
       employee: 'Sarah Johnson',
       type: 'Leave Request',
       date: '10 Dec 2026',
-      status: 'Pending'
+      status: 'Under Review'
     },
     {
       id: 'REQ-1023',

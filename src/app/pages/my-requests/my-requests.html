@@ -39,20 +39,14 @@
 
             <tbody>
 
-                @for (request of searchRequests(); track request.id) {
+                @for (requestItem of searchRequests(); track requestItem.id) {
                     <tr>
-                        <td>{{ request.id }}</td>
-                        <td>{{ request.title }}</td>
-                        <td>{{ request.type }}</td>
-                        <td>{{ request.submittedDate }}</td>
+                        <td>{{ requestItem.id }}</td>
+                        <td>{{ requestItem.title }}</td>
+                        <td>{{ requestItem.type }}</td>
+                        <td>{{ requestItem.submittedDate }}</td>
                         <td>
-                            <span class="status-badge"
-                                [class.submitted]="request.status === 'Submitted'"
-                                [class.approved]="request.status === 'Approved'"
-                                [class.under-review]="request.status === 'Under Review'"
-                                [class.rejected]="request.status === 'Rejected'">
-                                 {{ request.status }}
-                            </span>
+                            <app-status-badge [status]="requestItem.status"></app-status-badge>
                         </td>
                     </tr>                        
                 } @empty {

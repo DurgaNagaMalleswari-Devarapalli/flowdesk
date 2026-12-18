@@ -96,26 +96,3 @@
   color: #344054;
   white-space: nowrap;
 }
-
-.status-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.status-badge.pending {
-  background: #fff4d6;
-  color: #a66b00;
-}
-
-.status-badge.approved {
-  background: #dcfce7;
-  color: #15803d;
-}
-
-.status-badge.rejected {
-  background: #fee2e2;
-  color: #b91c1c;
-}

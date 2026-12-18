@@ -1,0 +1,7 @@
+<span class="status-badge"
+  [class.submitted]="status === 'Submitted'"
+  [class.approved]="status === 'Approved'"
+  [class.under-review]="status === 'Under Review'"
+  [class.rejected]="status === 'Rejected'">
+  {{ status }}
+</span>

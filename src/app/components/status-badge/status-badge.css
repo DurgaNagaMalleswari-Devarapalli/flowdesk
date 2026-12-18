@@ -1,0 +1,26 @@
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.submitted {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.under-review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
