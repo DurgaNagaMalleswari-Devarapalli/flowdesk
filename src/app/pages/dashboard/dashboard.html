@@ -60,9 +60,15 @@
                     @for (request of recentRequests; track request.id) {
                         <tr>
                             <td>{{ request.id }}</td>
-                            <td>{{ request.employee }}</td>
-                            <td>{{ request.type }}</td>
-                            <td>{{ request.date }}</td>
+                             <td>
+                                <div>{{ request.employeeName }}</div>
+                                <small>{{ request.department }}</small>
+                            </td>
+                            <td>
+                                <div>{{ request.title }}</div>
+                                <small>{{ request.type }}</small>
+                            </td>
+                            <td>{{ request.submittedDate }}</td>
                             <td>
                                 <app-status-badge [status]="request.status"></app-status-badge>
                             </td>

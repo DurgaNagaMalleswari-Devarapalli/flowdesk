@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { RequestInterface } from '../../models/request.model';
 import { FormsModule } from '@angular/forms';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
-
+import { RequestService } from '../../services/request-service';
 @Component({
   imports: [FormsModule, StatusBadgeComponent],
   selector: 'app-my-requests',
@@ -11,43 +11,14 @@ import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 })
 export class MyRequestsComponent {
 
+  constructor(private requestService: RequestService) {
+    this.requests = this.requestService.getRequestsByEmployee('Rahul Sharma');
+  }
+
   searchText = signal('');
   selectedStatus = signal('All');
 
-  requests: RequestInterface[] = [
-    {
-      id: 1,
-      title: 'Work from home request',
-      type: 'Remote Work',
-      submittedDate: '2026-12-08',
-      status: 'Submitted',
-      description: 'Requesting permission to work from home for two days.'
-    },
-    {
-      id: 2,
-      title: 'Annual leave request',
-      type: 'Leave',
-      submittedDate: '2026-12-05',
-      status: 'Approved',
-      description: 'Requesting annual leave for personal reasons.'
-    },
-    {
-      id: 3,
-      title: 'Laptop replacement',
-      type: 'IT Support',
-      submittedDate: '2026-12-03',
-      status: 'Under Review',
-      description: 'Requesting a replacement laptop due to hardware issues.'
-    },
-    {
-      id: 4,
-      title: 'Expense reimbursement',
-      type: 'Finance',
-      submittedDate: '2026-12-01',
-      status: 'Rejected',
-      description: 'Requesting reimbursement for travel expenses incurred during a business trip.'
-    }
-  ];
+  requests: RequestInterface[] = [];
 
   searchRequests() {
     const search = this.searchText().trim().toLowerCase();

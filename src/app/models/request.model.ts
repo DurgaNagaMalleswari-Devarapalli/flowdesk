@@ -5,4 +5,6 @@ export interface RequestInterface {
   submittedDate: string;
   status: 'Submitted' | 'Under Review' | 'Approved' | 'Rejected';
   description: string;
+  employeeName: string;
+  department: string;
 }
