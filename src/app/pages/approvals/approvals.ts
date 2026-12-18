@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ApprovalRequestInterface } from '../../models/approvalrequest.model';
+import { ApprovalRequestInterface } from '../../models/approval-request.model';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 
 @Component({
@@ -10,33 +10,43 @@ import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 })
 export class ApprovalsComponent {
 
-  summaryCards = [
-    {
-      label: 'Total Requests',
-      count: 24,
-      icon: 'bi-file-earmark-text'
-    },
-    {
-      label: 'Submitted',
-      count: 6,
-      icon: 'bi-send'
-    },
-    {
-      label: 'Under Review',
-      count: 8,
-      icon: 'bi-clock-history'
-    },
-    {
-      label: 'Approved',
-      count: 7,
-      icon: 'bi-check-circle'
-    },
-    {
-      label: 'Rejected',
-      count: 3,
-      icon: 'bi-x-circle'
-    }
-  ];
+  get summaryCards() {
+    return [
+      {
+        label: 'Total Requests',
+        count: this.approvalRequests.length,
+        icon: 'bi-file-earmark-text'
+      },
+      {
+        label: 'Submitted',
+        count: this.approvalRequests.filter(
+          requestItem => requestItem.status === 'Submitted'
+        ).length,
+        icon: 'bi-send'
+      },
+      {
+        label: 'Under Review',
+        count: this.approvalRequests.filter(
+          requestItem => requestItem.status === 'Under Review'
+        ).length,
+        icon: 'bi-clock-history'
+      },
+      {
+        label: 'Approved',
+        count: this.approvalRequests.filter(
+          requestItem => requestItem.status === 'Approved'
+        ).length,
+        icon: 'bi-check-circle'
+      },
+      {
+        label: 'Rejected',
+        count: this.approvalRequests.filter(
+          requestItem => requestItem.status === 'Rejected'
+        ).length,
+        icon: 'bi-x-circle'
+      }
+    ];
+  }
 
   
   approvalRequests: ApprovalRequestInterface[] = [

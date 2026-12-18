@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
-
+import { DashboardRequestInterface } from '../../models/dashboard-request.model';
 @Component({
   imports: [RouterLink, StatusBadgeComponent],
   selector: 'app-dashboard',
@@ -9,58 +9,68 @@ import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
   templateUrl: './dashboard.html',
 })
 export class DashboardComponent {
-  summaryCards = [
-    {
-      title: 'Total Requests',
-      count: 24,
-      icon: 'bi-file-earmark-text'
-    },
-    {
-      title: 'Submitted',
-      count: 6,
-      icon: 'bi-send'
-    },
-    {
-      title: 'Under Review',
-      count: 8,
-      icon: 'bi-clock-history'
-    },
-    {
-      title: 'Approved',
-      count: 7,
-      icon: 'bi-check-circle'
-    },
-    {
-      title: 'Rejected',
-      count: 3,
-      icon: 'bi-x-circle'
-    }
-  ];
+  get summaryCards(){
+    return [
+      {
+        title: 'Total Requests',
+        count: this.recentRequests.length,
+        icon: 'bi-file-earmark-text'
+      },
+      {
+        title: 'Submitted',
+        count: this.recentRequests.filter(
+          requestItem => requestItem.status === 'Submitted'
+        ).length,
+        icon: 'bi-send'
+      },
+      {
+        title: 'Under Review',
+        count: this.recentRequests.filter(
+          requestItem => requestItem.status === 'Under Review'
+        ).length,
+        icon: 'bi-clock-history'
+      },
+      {
+        title: 'Approved',
+        count: this.recentRequests.filter(
+          requestItem => requestItem.status === 'Approved'
+        ).length,
+        icon: 'bi-check-circle'
+      },
+      {
+        title: 'Rejected',
+        count: this.recentRequests.filter(
+          requestItem => requestItem.status === 'Rejected'
+        ).length,
+        icon: 'bi-x-circle'
+      }
+    ];
+  }
 
-  recentRequests = [
+  recentRequests: DashboardRequestInterface[] = [
     {
-      id: 'REQ-1021',
+      id: 1021,
       employee: 'Sarah Johnes',
       type: 'Equipment Request',
       date: '19 Dec 2026',
       status: 'Submitted'
     },
     {
-      id: 'REQ-1024',
+      id: 1024,
       employee: 'Sarah Johnson',
       type: 'Leave Request',
       date: '10 Dec 2026',
       status: 'Under Review'
     },
     {
-      id: 'REQ-1023',
+      id: 1023,
       employee: 'Michael Brown',
       type: 'Equipment Request',
       date: '09 Dec 2026',
       status: 'Approved'
     },
     {
-      id: 'REQ-1022',
+      id: 1022,
       employee: 'Emily Davis',
       type: 'Work From Home',
       date: '08 Dec 2026',
