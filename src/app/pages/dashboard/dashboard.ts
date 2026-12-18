@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { StatusBadgeComponent } from '../../components/status-badge/status-badge';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 
 @Component({
   imports: [RouterLink, StatusBadgeComponent],

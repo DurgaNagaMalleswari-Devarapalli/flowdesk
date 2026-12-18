@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RequestInterface } from '../../models/request.model';
 import { FormsModule } from '@angular/forms';
-import { StatusBadgeComponent } from '../../components/status-badge/status-badge';
+import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 
 @Component({
   imports: [FormsModule, StatusBadgeComponent],
