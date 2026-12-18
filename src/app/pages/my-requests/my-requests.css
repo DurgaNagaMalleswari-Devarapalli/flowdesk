@@ -1,0 +1,54 @@
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.submitted {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.under-review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Search and filter toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  flex: 1;
+}
+
+.filter-box {
+  width: 200px;
+}
+
+/* Responsive layout */
+@media (max-width: 576px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-box {
+    width: 100%;
+  }
+}

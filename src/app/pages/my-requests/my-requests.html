@@ -1,1 +1,72 @@
-<p>my-requests works!</p>
+<div class="my-requests-container">
+    <div class="toolbar">
+
+        <div class="search-box">
+            <input type="text"
+                class="form-control"
+                placeholder="Search by title or type..."
+                [ngModel]="searchText()"
+                (ngModelChange)="onSearchChange($event)"
+            />
+        </div>
+
+        <div class="filter-box">
+            <select 
+                class="form-select"
+                [ngModel]="selectedStatus()"
+                (ngModelChange)="onStatusChange($event)"
+            >
+                <option value="All">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Title</th>
+                    <th>Request Type</th>
+                    <th>Submitted Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (request of searchRequests(); track request.id) {
+                    <tr>
+                        <td>{{ request.id }}</td>
+                        <td>{{ request.title }}</td>
+                        <td>{{ request.type }}</td>
+                        <td>{{ request.submittedDate }}</td>
+                        <td>
+                            <span class="status-badge"
+                                [class.submitted]="request.status === 'Submitted'"
+                                [class.approved]="request.status === 'Approved'"
+                                [class.under-review]="request.status === 'Under Review'"
+                                [class.rejected]="request.status === 'Rejected'">
+                                 {{ request.status }}
+                            </span>
+                        </td>
+                    </tr>                        
+                } @empty {
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <i class="bi bi-inbox fs-3 text-secondary"></i>
+                            <p class="mb-0 mt-2 text-secondary">
+                                No requests found.
+                            </p>
+                        </td>
+                    </tr>
+                }
+                    
+            </tbody>
+        </table>
+    </div>
+</div>
