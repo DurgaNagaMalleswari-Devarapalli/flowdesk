@@ -1,0 +1,32 @@
+@if (request) {
+
+    <div class="drawer-backdrop" (click)="closePanel.emit()"></div>
+
+    <div class="request-drawer">
+
+        <div class="drawer-header">
+            <h4>Request Details</h4>
+
+            <button type="button" (click)="closePanel.emit()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <p><strong>Request ID:</strong> {{ request.id }}</p>
+            <p><strong>Employee:</strong> {{ request.employeeName }}</p>
+            <p><strong>Department:</strong> {{ request.department }}</p>
+            <p><strong>Request:</strong> {{ request.title }}</p>
+            <p><strong>Type:</strong> {{ request.type }}</p>
+            <p><strong>Submitted Date:</strong> {{ request.submittedDate }}</p>
+
+            <div class="mt-3">
+                <strong>Description</strong>
+                <p>{{ request.description }}</p>
+            </div>
+
+            <app-status-badge [status]="request.status"></app-status-badge>
+        </div>
+
+    </div>
+}

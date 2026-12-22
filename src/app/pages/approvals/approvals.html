@@ -52,7 +52,7 @@
                 <tbody>
 
                     @for (approveRequestItem of approvalRequests; track approveRequestItem.id) {
-                        <tr>
+                        <tr (click)="openRequestPanel(approveRequestItem)">
                             <td>{{ approveRequestItem.id }}</td>
                             <td>
                                 <div>{{ approveRequestItem.employeeName }}</div>
@@ -74,5 +74,10 @@
         </div>
 
     </div>
-
+   
+    <app-request-details
+            [request]="selectedRequest"
+            (closePanel)="closeRequestPanel()">
+    </app-request-details>
+    
 </div>

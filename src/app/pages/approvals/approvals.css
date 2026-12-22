@@ -96,3 +96,12 @@
   color: #344054;
   white-space: nowrap;
 }
+
+.all-requests .table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.all-requests .table tbody tr:hover {
+    background-color: #f8f9fc;
+}

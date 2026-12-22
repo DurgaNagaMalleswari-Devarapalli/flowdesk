@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { RequestInterface } from '../../models/request.model';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 import { RequestService } from '../../services/request-service';
+import { RequestDetailsComponent } from '../../shared/request-details/request-details';
 @Component({
-  imports: [StatusBadgeComponent],
+  imports: [StatusBadgeComponent, RequestDetailsComponent],
   selector: 'app-approvals',
   styleUrl: './approvals.css',
   templateUrl: './approvals.html',
@@ -12,10 +13,13 @@ export class ApprovalsComponent {
 
   approvalRequests: RequestInterface[] = [];
 
+  selectedRequest: RequestInterface | null = null;
+
   constructor(private requestService: RequestService) {
     this.approvalRequests = this.requestService.getRequests();
   }
 
+  // This getter computes summary statistics for the approval requests, categorizing them by their status and providing counts for each category. It returns an array of objects, each containing a label, count, and icon representing the status of the requests.
   get summaryCards() {
     return [
       {
@@ -53,4 +57,14 @@ export class ApprovalsComponent {
       }
     ];
   }
+
+  openRequestPanel(requestItem: RequestInterface) {
+    this.selectedRequest = requestItem;
+  }
+
+  closeRequestPanel() {
+    this.selectedRequest = null;
+  }
+
+
 }
