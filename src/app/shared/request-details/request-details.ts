@@ -12,4 +12,11 @@ export class RequestDetailsComponent {
   @Input() request: RequestInterface | null = null;
 
   @Output() closePanel = new EventEmitter<void>();
+
+  @Output() startReview = new EventEmitter<void>();
+
+  @Output() approveRequest = new EventEmitter<void>();
+
+  @Output() rejectRequest = new EventEmitter<void>();
+  
 }

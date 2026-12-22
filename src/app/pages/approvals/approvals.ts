@@ -66,5 +66,28 @@ export class ApprovalsComponent {
     this.selectedRequest = null;
   }
 
+  onStartReview() {
+
+    if (!this.selectedRequest) return;
+
+    this.selectedRequest.status = 'Under Review';
+
+  }
+
+  onApproveRequest() {
+
+    if (!this.selectedRequest) return;
+
+    this.selectedRequest.status = 'Approved';
+
+  }
+
+  onRejectRequest() {
+
+    if (!this.selectedRequest) return;
+
+    this.selectedRequest.status = 'Rejected';
+
+  }  
 
 }

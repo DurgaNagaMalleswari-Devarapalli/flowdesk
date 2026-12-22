@@ -77,7 +77,10 @@
    
     <app-request-details
             [request]="selectedRequest"
-            (closePanel)="closeRequestPanel()">
+            (closePanel)="closeRequestPanel()"
+            (startReview)="onStartReview()"
+            (approveRequest)="onApproveRequest()"
+            (rejectRequest)="onRejectRequest()">
     </app-request-details>
     
 </div>

@@ -25,7 +25,37 @@
                 <p>{{ request.description }}</p>
             </div>
 
-            <app-status-badge [status]="request.status"></app-status-badge>
+            <div class="request-status">
+                <strong>Status: </strong>
+                <app-status-badge [status]="request.status"></app-status-badge>
+            </div>
+
+            @if (request.status === 'Submitted') {
+                <div class="drawer-actions">
+                    <button type="button" 
+                        class="btn btn-primary"
+                        (click)="startReview.emit()">
+                        Start Review
+                    </button>
+                </div>
+
+            }
+
+            @if (request.status === 'Under Review') {
+                <div class="drawer-actions">
+                    <button type="button" 
+                        class="btn btn-success"
+                        (click)="approveRequest.emit()">
+                        Approve
+                    </button>
+                    <button type="button" 
+                        class="btn btn-outline-danger"
+                        (click)="rejectRequest.emit()">
+                        Reject
+                    </button>                    
+                </div>
+            }
+
         </div>
 
     </div>
