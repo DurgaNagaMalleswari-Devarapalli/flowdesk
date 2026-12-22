@@ -82,11 +82,12 @@ export class ApprovalsComponent {
 
   }
 
-  onRejectRequest() {
-
-    if (!this.selectedRequest) return;
-
-    this.selectedRequest.status = 'Rejected';
+  onRejectRequest(reason: string) {
+      
+    if (this.selectedRequest) {
+      this.selectedRequest.status = 'Rejected';
+      this.selectedRequest.rejectionReason = reason;
+    }
 
   }  
 

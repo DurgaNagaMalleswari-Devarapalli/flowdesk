@@ -45,18 +45,38 @@
                 <div class="drawer-actions">
                     <button type="button" 
                         class="btn btn-success"
-                        (click)="approveRequest.emit()">
+                        (click)="openConfirmation('approve')">
                         Approve
                     </button>
                     <button type="button" 
                         class="btn btn-outline-danger"
-                        (click)="rejectRequest.emit()">
+                        (click)="openConfirmation('reject')">
                         Reject
                     </button>                    
                 </div>
             }
 
+            @if (request.status === 'Rejected' && request.rejectionReason) {
+                <div class="rejection-info">
+                    <strong>Rejection Reason</strong>
+                    <p>{{ request.rejectionReason }}</p>
+                </div>
+            }
+            
         </div>
 
     </div>
+
+      <!-- CONFIRMATION MODAL -->
+    <app-confirmation-dialog
+        [isOpen]="showConfirmation"
+        [title]="confirmationType === 'approve' ? 'Approve Request?' : 'Reject Request?'"
+        [message]="confirmationType === 'approve'
+            ? 'Are you sure you want to approve this request?'
+            : 'Are you sure you want to reject this request?'"
+        [confirmText]="confirmationType === 'approve' ? 'Approve' : 'Reject'"
+        (confirm)="onConfirm($event)"
+        (cancel)="onCancel()"
+        [isReject]="confirmationType === 'reject'">
+    </app-confirmation-dialog>
 }

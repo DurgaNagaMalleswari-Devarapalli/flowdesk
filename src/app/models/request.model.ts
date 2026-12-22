@@ -7,4 +7,5 @@ export interface RequestInterface {
   description: string;
   employeeName: string;
   department: string;
+  rejectionReason?: string;
 }
