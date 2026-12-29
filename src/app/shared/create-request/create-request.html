@@ -1,0 +1,83 @@
+<div class="form-backdrop" (click)="closeForm.emit()"></div>
+
+<div class="request-modal">
+
+    <div class="modal-header">
+        <div>
+            <h4>Create New Request</h4>
+            <p>Fill in the details below to submit your request.</p>
+        </div>
+
+        <button type="button" class="close-btn" (click)="closeForm.emit()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <form #requestForm="ngForm" (ngSubmit)="onSubmit(requestForm)">
+
+        <div class="modal-body">
+
+            <div class="mb-3">
+                <label for="requestTitle" class="form-label">Request Title</label>
+                <input
+                    type="text"
+                    id="requestTitle"
+                    name="requestTitle"
+                    class="form-control"
+                    placeholder="Enter request title"
+                    [(ngModel)]="requestTitle"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="requestType" class="form-label">Request Type</label>
+                <select 
+                    id="requestType" 
+                    name="requestType" 
+                    class="form-select" 
+                    [(ngModel)]="requestType"
+                    required>
+                    <option value="">Select request type</option>
+                    <option value="Leave">Leave</option>
+                    <option value="Remote Work">Remote Work</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Reimbursement">Reimbursement</option>
+                    <option value="Travel">Travel</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="requestDescription" class="form-label">Description</label>
+                <textarea
+                    id="requestDescription"
+                    name="requestDescription"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Describe your request"
+                    [(ngModel)]="requestDescription"
+                    required>
+                </textarea>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button" class="btn btn-outline-secondary" 
+                (click)="closeForm.emit()">
+                Cancel
+            </button>
+
+            <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="requestForm.invalid">
+                Submit Request
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

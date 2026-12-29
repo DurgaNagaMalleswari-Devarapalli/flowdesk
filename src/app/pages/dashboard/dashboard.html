@@ -6,7 +6,7 @@
             <h2>Dashboard</h2>
             <p>Here's what's happening with your workspace today.</p>
         </div>
-        <button class="btn btn-primary">
+        <button class="btn btn-primary" (click)="openRequestForm()">
             <i class="bi bi-plus-lg"></i>
             New Request
         </button>
@@ -81,4 +81,10 @@
 
     </div>
 
+    @if(isRequestFromOpen) {
+        <app-create-request 
+            (closeForm)="closeRequestFrom()"
+            (submitRequest)="onSubmitRequest($event)">
+        </app-create-request>
+    }
 </div>

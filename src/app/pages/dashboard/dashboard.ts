@@ -3,8 +3,9 @@ import { RouterLink } from '@angular/router';
 import { StatusBadgeComponent } from '../../shared/status-badge/status-badge';
 import { RequestInterface } from '../../models/request.model';
 import { RequestService } from '../../services/request-service';
+import { CreateRequestComponent } from '../../shared/create-request/create-request';
 @Component({
-  imports: [RouterLink, StatusBadgeComponent],
+  imports: [RouterLink, StatusBadgeComponent, CreateRequestComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
@@ -12,16 +13,10 @@ import { RequestService } from '../../services/request-service';
 export class DashboardComponent {
   allRequests: RequestInterface[] = [];
   recentRequests: RequestInterface[] = [];
+  isRequestFromOpen: boolean = false;
 
   constructor(private requestService: RequestService) {
-    this.allRequests = this.requestService.getRequests();
-
-    this.recentRequests = [...this.allRequests]
-      .sort((a, b) =>
-        new Date(b.submittedDate).getTime() -
-        new Date(a.submittedDate).getTime()
-      )
-      .slice(0, 5);
+    this.loadRecentrequests();
   }
 
   get summaryCards() {
@@ -61,4 +56,29 @@ export class DashboardComponent {
       }
     ];
   }
+
+  openRequestForm () {
+    this.isRequestFromOpen = true;
+  }
+
+  closeRequestFrom() {
+    this.isRequestFromOpen = false;
+  }
+
+  onSubmitRequest(requestData: {title:string,type:string,description:string}) {
+    this.requestService.addRequest(requestData);
+    this.loadRecentrequests();
+    this.closeRequestFrom();
+  }
+
+  loadRecentrequests() {
+    this.allRequests = this.requestService.getRequests();
+
+    this.recentRequests = [...this.allRequests].sort(
+        (a,b)=> 
+        new Date(b.submittedDate).getTime() - 
+        new Date(a.submittedDate).getTime()
+      ).slice(0,5);
+  }
+
 }

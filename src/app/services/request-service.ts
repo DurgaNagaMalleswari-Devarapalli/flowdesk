@@ -137,4 +137,28 @@ export class RequestService {
       requestItem => requestItem.employeeName === employeeName
     );
   }
+
+  addRequest(requestData: {title:string,type:string,description:string}){
+    
+    const today = new Date();
+
+    const submittedDate = [
+      today.getFullYear(),
+      String(today.getMonth()+1).padStart(2,'0'),
+      String(today.getDate()).padStart(2,'0')
+    ].join('-');
+
+    const newRequest: RequestInterface = {
+      id: Math.max(...this.requests.map(request => request.id),0) + 1,
+      title: requestData.title,
+      type: requestData.type,
+      description: requestData.description,
+      submittedDate: submittedDate,
+      employeeName: 'Rahul Sharma',
+      department: 'IT',
+      status: 'Submitted'
+    };
+
+    this.requests.push(newRequest);
+  }
 }
