@@ -12,7 +12,7 @@ import { RequestService } from '../../services/request-service';
 export class MyRequestsComponent {
 
   constructor(private requestService: RequestService) {
-    this.requests = this.requestService.getRequestsByEmployee('Rahul Sharma');
+    this.loadRequests();
   }
 
   searchText = signal('');
@@ -47,4 +47,9 @@ export class MyRequestsComponent {
     this.searchText.set(value);
     this.selectedStatus.set('All');
   }
+
+  loadRequests(){
+    this.requests = this.requestService.getRequestsByEmployee('Rahul Sharma');
+  }
+
 }
